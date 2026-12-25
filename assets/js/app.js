@@ -34,14 +34,14 @@ function atualizarBarra() {
   document.getElementById('barra-fill').style.width = pct + '%';
 }
 
-function irParaFase(indice, titulo = '', sub = '') {
+function irParaFase(indice, titulo, sub) {
   if (titulo) {
     overlay.querySelector('#overlay-titulo').textContent = titulo;
-    overlay.querySelector('#overlay-sub').textContent = sub;
+    overlay.querySelector('#overlay-sub').textContent = sub || '';
     overlay.classList.add('visivel');
-    setTimeout(() => {
+    setTimeout(function() {
       _trocarTela(indice);
-      setTimeout(() => overlay.classList.remove('visivel'), 400);
+      setTimeout(function() { overlay.classList.remove('visivel'); }, 400);
     }, 900);
   } else {
     _trocarTela(indice);
@@ -49,60 +49,61 @@ function irParaFase(indice, titulo = '', sub = '') {
 }
 
 function _trocarTela(indice) {
-  document.querySelectorAll('.tela').forEach(t => t.classList.remove('ativa'));
+  document.querySelectorAll('.tela').forEach(function(t) { t.classList.remove('ativa'); });
   document.getElementById(FASES[indice]).classList.add('ativa');
   faseAtual = indice;
   atualizarBarra();
 }
 
 // ── Senha ──────────────────────────────────
-document.getElementById('campo-senha').addEventListener('keydown', e => {
+function verificarSenha() {
+  var campo = document.getElementById('campo-senha');
+  var val = campo.value.trim().toLowerCase();
+  if (val === SENHA_CORRETA) {
+    irParaFase(1);
+  } else {
+    var err = document.getElementById('erro-senha');
+    err.textContent = '❌ Não é essa... pensa melhor 😉';
+    campo.value = '';
+    setTimeout(function() { err.textContent = ''; }, 3000);
+  }
+}
+
+document.getElementById('campo-senha').addEventListener('keydown', function(e) {
   if (e.key === 'Enter') verificarSenha();
 });
 document.getElementById('btn-senha').addEventListener('click', verificarSenha);
 
-function verificarSenha() {
-  const val = document.getElementById('campo-senha').value.trim().toLowerCase();
-  if (val === SENHA_CORRETA) {
-    irParaFase(1);
-  } else {
-    const err = document.getElementById('erro-senha');
-    err.textContent = '❌ Não é essa... pensa melhor 😉';
-    document.getElementById('campo-senha').value = '';
-    setTimeout(() => err.textContent = '', 3000);
-  }
-}
-
 // ── Boas-vindas → Memória ────────────────────
-document.getElementById('btn-comecar').addEventListener('click', () => {
+document.getElementById('btn-comecar').addEventListener('click', function() {
   iniciarMemoria();
   irParaFase(2, '🃏 Jogo da Memória', 'Encontre todos os pares!');
 });
 
 // ── Callbacks dos jogos ──────────────────────
 window.memoriaCompleta = function() {
-  setTimeout(() => {
+  setTimeout(function() {
     iniciarQuebraCabeca();
     irParaFase(3, '🧩 Quebra-Cabeça', 'Monte a imagem especial!');
   }, 1000);
 };
 
 window.puzzleCompleto = function() {
-  setTimeout(() => {
+  setTimeout(function() {
     iniciarCoracoes();
     irParaFase(4, '❤️ Chuva de Corações', 'Colete todos antes do tempo!');
   }, 1500);
 };
 
 window.coracoesCompleto = function() {
-  setTimeout(() => {
+  setTimeout(function() {
     iniciarConstelacao();
     irParaFase(5, '⭐ Constelação', 'Conecte as estrelas em ordem!');
   }, 1000);
 };
 
 window.constelacaoCompleta = function() {
-  setTimeout(() => {
+  setTimeout(function() {
     iniciarFinal();
     irParaFase(6, '💌 Surpresa Final', 'Você chegou até aqui... 🎄');
   }, 1500);
