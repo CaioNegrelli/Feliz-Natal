@@ -25,7 +25,7 @@ const FOTOS_GALERIA = [
 ];
 
 // ── COUNTDOWN ───────────────────────────────
-const DATA_REENCONTRO = new Date('2027-01-03T00:00:00');
+// DATA_REENCONTRO definida em app.js
 
 let musicaAtiva = false;
 let cartaAberta = false;
