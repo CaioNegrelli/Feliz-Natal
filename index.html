@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Luiza 🎄</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       TELA 0 — SENHA
+  ═══════════════════════════════════════════ -->
+  <div id="tela-senha" class="tela ativa">
+    <div class="neve" id="neve"></div>
+    <div class="senha-box">
+      <div class="arvore">🎄</div>
+      <h1>Para Luiza</h1>
+      <p class="dica">Digite a senha para abrir seu presente</p>
+      <p class="dica-hint">💬 <em>"não podemos nos chamar assim em público"</em></p>
+      <input type="password" id="campo-senha" placeholder="senha..." autocomplete="off" />
+      <button id="btn-senha">Abrir 🎁</button>
+      <p id="erro-senha" class="erro"></p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       TELA 1 — BOAS-VINDAS
+  ═══════════════════════════════════════════ -->
+  <div id="tela-boas-vindas" class="tela">
+    <div class="neve" id="neve2"></div>
+    <div class="bv-conteudo">
+      <div class="arvore-grande">🎄</div>
+      <h1 class="titulo-bv">Feliz Natal, Luiza</h1>
+      <p class="subtitulo-bv">Fiz algo especial para você.<br/>Pra provar que valeu a pena aprender a programar.</p>
+      <p class="subtitulo-bv small">Complete os desafios para chegar até a surpresa final 🎁</p>
+      <div class="fases-preview">
+        <span>🃏 Jogo da Memória</span>
+        <span>🧩 Quebra-Cabeça</span>
+        <span>❤️ Chuva de Corações</span>
+        <span>⭐ Constelação</span>
+        <span>💌 Surpresa Final</span>
+      </div>
+      <button id="btn-comecar" class="btn-principal">Começar ✨</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       TELA 2 — JOGO DA MEMÓRIA
+  ═══════════════════════════════════════════ -->
+  <div id="tela-memoria" class="tela">
+    <div class="jogo-header">
+      <h2>🃏 Jogo da Memória</h2>
+      <p>Encontre todos os pares — são memórias nossas 💛</p>
+      <div class="placar">
+        <span>Tentativas: <strong id="tentativas">0</strong></span>
+        <span>Pares: <strong id="pares-encontrados">0</strong>/8</span>
+      </div>
+    </div>
+    <div id="grid-memoria" class="grid-memoria"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       TELA 3 — QUEBRA-CABEÇA
+  ═══════════════════════════════════════════ -->
+  <div id="tela-quebracabeca" class="tela">
+    <div class="jogo-header">
+      <h2>🧩 Quebra-Cabeça</h2>
+      <p>Monte as peças para revelar a imagem 💛</p>
+    </div>
+    <div id="container-puzzle" class="container-puzzle">
+      <div id="grid-puzzle" class="grid-puzzle"></div>
+    </div>
+    <button id="btn-embaralhar" class="btn-secundario">Embaralhar</button>
+    <p id="puzzle-status" class="puzzle-status"></p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       TELA 4 — CHUVA DE CORAÇÕES
+  ═══════════════════════════════════════════ -->
+  <div id="tela-coracoes" class="tela">
+    <div class="jogo-header">
+      <h2>❤️ Chuva de Corações</h2>
+      <p>Clique em <strong id="meta-coracoes">30</strong> corações antes do tempo acabar!</p>
+      <div class="placar">
+        <span>Coletados: <strong id="coracoes-coletados">0</strong></span>
+        <span>Tempo: <strong id="tempo-coracoes">30</strong>s</span>
+      </div>
+    </div>
+    <div id="area-coracoes" class="area-coracoes"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       TELA 5 — CONSTELAÇÃO
+  ═══════════════════════════════════════════ -->
+  <div id="tela-constelacao" class="tela">
+    <div class="jogo-header claro">
+      <h2>⭐ Constelação do Amor</h2>
+      <p>Conecte todas as estrelas em ordem para revelar a mensagem</p>
+    </div>
+    <canvas id="canvas-constelacao"></canvas>
+    <p id="constelacao-status" class="constelacao-status"></p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       TELA 6 — SURPRESA FINAL (CARTA + GALERIA + COUNTDOWN)
+  ═══════════════════════════════════════════ -->
+  <div id="tela-final" class="tela">
+    <div id="confetti-container"></div>
+
+    <!-- Música -->
+    <div class="musica-player">
+      <span>🎵 Cantada — Luan Santana</span>
+      <button id="btn-musica" onclick="toggleMusica()">▶ Play</button>
+      <iframe id="spotify-embed"
+        src="https://open.spotify.com/embed/track/3VMcByGjDoAzNFm3l6lkLk?utm_source=generator&theme=0"
+        width="0" height="0" frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        style="display:none">
+      </iframe>
+    </div>
+
+    <!-- Carta -->
+    <div class="carta-container">
+      <div class="carta-envelope" id="carta-envelope">
+        <div class="envelope-frente">💌</div>
+      </div>
+      <div class="carta-texto" id="carta-texto" style="display:none">
+        <div class="carta-papel">
+          <p class="carta-data">Natal, 2024</p>
+          <div id="carta-conteudo" class="carta-conteudo"></div>
+          <p class="carta-assinatura">— Caio 🎄</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Countdown -->
+    <div class="countdown-section">
+      <h3>⏳ Faltam para nosso reencontro</h3>
+      <div class="countdown-grid">
+        <div class="cd-bloco"><span id="cd-dias">00</span><small>dias</small></div>
+        <div class="cd-bloco"><span id="cd-horas">00</span><small>horas</small></div>
+        <div class="cd-bloco"><span id="cd-min">00</span><small>minutos</small></div>
+        <div class="cd-bloco"><span id="cd-seg">00</span><small>segundos</small></div>
+      </div>
+      <p class="countdown-data">03 de Janeiro de 2027 💛</p>
+    </div>
+
+    <!-- Galeria -->
+    <div class="galeria-section">
+      <h3>📸 Nossas Memórias</h3>
+      <div id="grid-galeria" class="grid-galeria"></div>
+    </div>
+
+    <!-- Mapa -->
+    <div class="mapa-section">
+      <h3>📍 Onde tudo começou</h3>
+      <p class="mapa-legenda">Faculdade em Ibirama - SC — onde eu te vi pela primeira vez</p>
+      <div class="mapa-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3607.0!2d-49.5213!3d-27.0588!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94df1b4e2e2e2e2e%3A0x0!2sIbirama%2C+SC!5e0!3m2!1spt!2sbr!4v1"
+          width="100%" height="300" style="border:0; border-radius:12px;"
+          allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="assets/js/neve.js"></script>
+  <script src="assets/js/memoria.js"></script>
+  <script src="assets/js/quebracabeca.js"></script>
+  <script src="assets/js/coracoes.js"></script>
+  <script src="assets/js/constelacao.js"></script>
+  <script src="assets/js/final.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
