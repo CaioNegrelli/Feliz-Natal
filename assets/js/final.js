@@ -121,18 +121,14 @@ function atualizarCountdown() {
 
 // Música
 function toggleMusica() {
-  musicaAtiva = !musicaAtiva;
-  const iframe = document.getElementById('yt-embed');
+  const audio = document.getElementById('audio-musica');
   const btn = document.getElementById('btn-musica');
 
-  if (musicaAtiva) {
-    // autoplay=1 faz tocar automaticamente ao carregar o iframe
-    iframe.src = 'https://www.youtube.com/embed/0FEQM6oPbH8?autoplay=1&loop=1&playlist=0FEQM6oPbH8';
-    iframe.style.display = 'block';
+  if (audio.paused) {
+    audio.play();
     btn.textContent = '⏸ Pausar';
   } else {
-    iframe.src = '';
-    iframe.style.display = 'none';
+    audio.pause();
     btn.textContent = '▶ Play';
   }
 }
