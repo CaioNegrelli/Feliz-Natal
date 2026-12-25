@@ -113,3 +113,7 @@ window.constelacaoCompleta = function() {
 ['neve','neve2','neve3','neve4','neve5','neve6','neve7'].forEach(id => gerarNeve(id));
 
 atualizarBarra();
+
+// MODO TESTE — abre direto na tela final
+_trocarTela(6);
+iniciarFinal();
