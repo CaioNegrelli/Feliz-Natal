@@ -124,7 +124,9 @@ window.constelacaoCompleta = function() {
 
 atualizarBarra();
 
-// Mostra botão de atalho se já zerou antes
-if (localStorage.getItem('jogosCompletos') === '1') {
-  document.getElementById('btn-ir-final').style.display = 'block';
+// Mostra botão de atalho sempre — texto muda conforme já zerou ou não
+const btnFinal = document.getElementById('btn-ir-final');
+btnFinal.style.display = 'block';
+if (localStorage.getItem('jogosCompletos') !== '1') {
+  btnFinal.textContent = '💌 Pular para a surpresa final';
 }
