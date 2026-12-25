@@ -75,9 +75,16 @@ document.getElementById('campo-senha').addEventListener('keydown', function(e) {
 document.getElementById('btn-senha').addEventListener('click', verificarSenha);
 
 // ── Boas-vindas → Memória ────────────────────
+let jogosCompletos = false;
+
 document.getElementById('btn-comecar').addEventListener('click', function() {
   iniciarMemoria();
   irParaFase(2, '🃏 Jogo da Memória', 'Encontre todos os pares!');
+});
+
+document.getElementById('btn-ir-final').addEventListener('click', function() {
+  iniciarFinal();
+  irParaFase(6, '💌 Surpresa Final', 'Tudo isso é pra você... 🎄');
 });
 
 // ── Callbacks dos jogos ──────────────────────
@@ -106,6 +113,9 @@ window.constelacaoCompleta = function() {
   setTimeout(function() {
     iniciarFinal();
     irParaFase(6, '💌 Surpresa Final', 'Você chegou até aqui... 🎄');
+    // Libera o botão de atalho para próximas visitas
+    jogosCompletos = true;
+    localStorage.setItem('jogosCompletos', '1');
   }, 1500);
 };
 
@@ -114,6 +124,7 @@ window.constelacaoCompleta = function() {
 
 atualizarBarra();
 
-// MODO TESTE — abre direto na tela final
-_trocarTela(6);
-iniciarFinal();
+// Mostra botão de atalho se já zerou antes
+if (localStorage.getItem('jogosCompletos') === '1') {
+  document.getElementById('btn-ir-final').style.display = 'block';
+}

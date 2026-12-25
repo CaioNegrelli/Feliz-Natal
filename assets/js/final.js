@@ -35,6 +35,17 @@ function iniciarFinal() {
   renderCarta();
   renderGaleria();
   iniciarCountdown();
+  // Música começa automaticamente
+  setTimeout(function() {
+    const audio = document.getElementById('audio-musica');
+    const btn = document.getElementById('btn-musica');
+    audio.play().then(function() {
+      btn.textContent = '⏸ Pausar';
+    }).catch(function() {
+      // navegador bloqueou autoplay — mantém botão Play
+      btn.textContent = '▶ Play';
+    });
+  }, 800);
 }
 
 // Carta
