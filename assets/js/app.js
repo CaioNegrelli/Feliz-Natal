@@ -109,8 +109,7 @@ window.constelacaoCompleta = function() {
   }, 1500);
 };
 
-// ── Neve ────────────────────────────────────
-gerarNeve('neve');
-gerarNeve('neve2');
+// ── Neve em todas as telas ───────────────────
+['neve','neve2','neve3','neve4','neve5','neve6','neve7'].forEach(id => gerarNeve(id));
 
 atualizarBarra();
